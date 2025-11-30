@@ -261,7 +261,7 @@ angular.module('BattleShip',['ngMaterial','AppCtrls','ngRoute'])
 */
  
 "use strict";
-var BattleShip = function (gameWidth, gameHeight, gameContainer, socket ){
+var BattleShip = function (gameWidth, gameHeight, gameContainer, socket ) {
     Phaser.Game.call(this, gameWidth, gameHeight, Phaser.CANVAS, gameContainer);
        
     this.socket = socket;
@@ -504,7 +504,6 @@ BattleShip.prototype.getBinaryEntities = function(startIndex, data){
             j++;
             
         }
-        console.log(data);
         var data2 = data;
         var entityData = data2.slice(j, j + entityLen);
        
@@ -2169,9 +2168,10 @@ PlayState.prototype.createCoins = function() {
  * 
  * @returns {undefined}
  */
-
+let previousTick = Date.now();
 PlayState.prototype.update = function() {
-              
+    console.log("delta:", Date.now() - previousTick);
+              console.log("gameloop fps:",  this.game)
     if(this.game.device.desktop){   
         this.game.messagesToAll.cameraOffset.x = this.wobble;
         this.game.messagesToAll.cameraOffset.y = $(document).height() * window.devicePixelRatio - 30;
@@ -2199,6 +2199,7 @@ PlayState.prototype.update = function() {
     
   
     this.miniMap.update();  
+    previousTick = Date.now();
 };
 
 /**

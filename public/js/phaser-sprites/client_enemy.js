@@ -32,7 +32,6 @@ var Enemy = function(game, x, y, key, frame, id) {
     this.explosion.anchor.setTo(0.5);
     this.time_acumulator = 0;
     this.num_frames = 5;
-    console.log('enemy id:' + this.id)
 };
 
 // Extiende de la clase Phaser.Sprite

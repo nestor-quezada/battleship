@@ -259,7 +259,6 @@ BattleShip.prototype.getBinaryEntities = function(startIndex, data){
             j++;
             
         }
-        console.log(data);
         var data2 = data;
         var entityData = data2.slice(j, j + entityLen);
        

@@ -219,8 +219,9 @@ PlayState.prototype.createCoins = function() {
  * 
  * @returns {undefined}
  */
-
+const previousTick = 0;
 PlayState.prototype.update = function() {
+    console.log("delta:" + Date.now() - previousTick);
               
     if(this.game.device.desktop){   
         this.game.messagesToAll.cameraOffset.x = this.wobble;
@@ -249,6 +250,7 @@ PlayState.prototype.update = function() {
     
   
     this.miniMap.update();  
+    previousTick = Date.now();
 };
 
 /**

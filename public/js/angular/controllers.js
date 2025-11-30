@@ -54,7 +54,7 @@ appCtrls.controller('AppCtrl', ['$scope', 'socket', 'game',
 appCtrls.controller('MessagesCtrl',['$scope','socket', function($scope, socket) {
     $scope.message = '';
         
-    $scope.sendMessage = function(message){
+    $scope.sendMessage = function(message) {
         var m = message.trim();
         if(!m) return;
         socket.emit(EventCode.CHAT_MESSAGE, {id:socket.id,m:message}, true);
